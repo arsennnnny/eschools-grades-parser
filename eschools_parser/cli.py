@@ -154,6 +154,17 @@ def main(argv: list[str] | None = None) -> int:
 
         return launch_gui(start_demo=args.demo)
 
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    if hasattr(sys.stderr, "reconfigure"):
+        try:
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
     console = Console()
     out_dir = args.out_dir if args.out_dir is not None else get_default_export_dir()
     session_path = get_session_path()

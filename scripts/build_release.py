@@ -46,10 +46,17 @@ def _generate_icons() -> tuple[Path | None, Path | None, Path | None]:
 
             img = Image.open(png)
             sizes = [(256, 256), (128, 128), (64, 64), (32, 32), (16, 16)]
-            img.save(ico, format="ICO", sizes=sizes)
-            img.save(icns, format="ICNS", sizes=sizes)
+            try:
+                img.save(ico, format="ICO", sizes=sizes)
+            except Exception as exc:
+                print(f"[warn] Could not render ICO icon via Pillow: {exc}")
+            if sys.platform == "darwin":
+                try:
+                    img.save(icns, format="ICNS", sizes=sizes)
+                except Exception as exc:
+                    print(f"[warn] Could not render ICNS icon via Pillow: {exc}")
         except Exception as exc:
-            print(f"[warn] Could not render ICO/ICNS icon via Pillow: {exc}")
+            print(f"[warn] Could not open PNG icon via Pillow: {exc}")
 
     return (
         png if png.exists() else None,

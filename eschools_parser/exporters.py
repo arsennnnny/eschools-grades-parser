@@ -544,7 +544,7 @@ def build_csv_text(report: DiaryReport) -> str:
 
 def export_csv(report: DiaryReport, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(build_csv_text(report), encoding="utf-8-sig")
+    path.write_text(build_csv_text(report), encoding="utf-8-sig", newline="")
     return path
 
 
