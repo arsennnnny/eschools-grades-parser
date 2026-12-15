@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720">
+  <defs>
+    <style>
+      .ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .title { font-size: 15px; font-weight: 700; fill: #fafafa; }
+      .sub { font-size: 12.5px; fill: #71717a; }
+      .th { font-size: 11px; font-weight: 700; fill: #71717a; letter-spacing: 0.6px; }
+      .subj { font-size: 13px; font-weight: 600; fill: #fafafa; }
+      .g-hi { font-size: 12.5px; font-weight: 700; fill: #4ade80; }
+      .g-go { font-size: 12.5px; font-weight: 700; fill: #7dd3fc; }
+      .g-lo { font-size: 12.5px; font-weight: 700; fill: #f87171; }
+      .g-mu { font-size: 13px; fill: #52525b; }
+      .tot { font-size: 12.5px; font-weight: 700; fill: #fafafa; }
+      .card-t { font-size: 12px; font-weight: 700; fill: #fafafa; }
+      .card-m { font-size: 11.5px; fill: #71717a; }
+      .chip-v { font-size: 11.5px; font-weight: 700; fill: #4ade80; }
+      .chip-d { font-size: 10px; fill: #86efac; opacity: 0.85; }
+    </style>
+  </defs>
+
+  <!-- Window frame -->
+  <rect x="0" y="0" width="1120" height="720" rx="14" fill="#000000"/>
+  <rect x="0.5" y="0.5" width="1119" height="719" rx="13.5" fill="none" stroke="#202026" stroke-width="1"/>
+
+  <!-- Top bar -->
+  <path d="M1 14a13 13 0 0 1 13-13h1092a13 13 0 0 1 13 13v41H1V14z" fill="#0a0a0c"/>
+  <line x1="1" y1="55" x2="1119" y2="55" stroke="#202026" stroke-width="1"/>
+
+  <!-- Burger button -->
+  <rect x="16" y="11" width="36" height="34" rx="9" fill="none" stroke="#202026"/>
+  <rect x="27" y="22" width="14" height="1.8" rx="0.9" fill="#fafafa"/>
+  <rect x="27" y="27" width="14" height="1.8" rx="0.9" fill="#fafafa"/>
+  <rect x="27" y="32" width="14" height="1.8" rx="0.9" fill="#fafafa"/>
+
+  <!-- Title & student -->
+  <text x="64" y="33" class="ui title">Сводка по четвертям</text>
+  <text x="260" y="33" class="ui sub">·  Иванов Алексей · 10 «А»</text>
+
+  <!-- Search box -->
+  <rect x="756" y="12" width="210" height="32" rx="9" fill="#000000" stroke="#202026"/>
+  <text x="770" y="32" class="ui sub">Поиск…</text>
+
+  <!-- GPA pill -->
+  <rect x="976" y="11" width="84" height="34" rx="9" fill="#072614"/>
+  <text x="1018" y="32.5" text-anchor="middle" class="ui g-hi">Ср. 8.71</text>
+
+  <!-- Refresh button -->
+  <rect x="1070" y="11" width="34" height="34" rx="9" fill="none" stroke="#202026"/>
+  <text x="1087" y="33" text-anchor="middle" class="ui title" font-size="16">↻</text>
+
+  <!-- Main table container -->
+  <rect x="18" y="71" width="1084" height="446" rx="12" fill="#000000" stroke="#202026"/>
+  <path d="M19 83a11 11 0 0 1 11-11h1060a11 11 0 0 1 11 11v28H19V83z" fill="#0a0a0c"/>
+  <line x1="19" y1="111" x2="1101" y2="111" stroke="#202026"/>
+
+  <!-- Table headers -->
+  <text x="36" y="96" class="ui th">ПРЕДМЕТ</text>
+  <text x="705" y="96" text-anchor="middle" class="ui th">I Ч.</text>
+  <text x="802" y="96" text-anchor="middle" class="ui th">II Ч. ★</text>
+  <text x="880" y="96" text-anchor="middle" class="ui th">III Ч.</text>
+  <text x="942" y="96" text-anchor="middle" class="ui th">IV Ч.</text>
+  <text x="1014" y="96" text-anchor="middle" class="ui th">СР. ГОД</text>
+  <text x="1078" y="96" text-anchor="middle" class="ui th">Н</text>
+
+  <!-- Row 1: Английский язык -->
+  <rect x="19" y="112" width="1082" height="42" fill="#000000"/>
+  <text x="36" y="138" class="ui subj">Английский язык</text>
+  <rect x="652" y="112" width="106" height="42" fill="#072614"/>
+  <text x="705" y="138" text-anchor="middle" class="ui g-hi">9  (8.50)</text>
+  <rect x="758" y="112" width="88" height="42" fill="#072614"/>
+  <text x="802" y="138" text-anchor="middle" class="ui g-hi">10.00</text>
+  <text x="880" y="138" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="138" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="112" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="138" text-anchor="middle" class="ui g-hi">9.00</text>
+  <text x="1078" y="138" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 2: Беларуская мова -->
+  <rect x="19" y="154" width="1082" height="42" fill="#070709"/>
+  <text x="36" y="180" class="ui subj">Беларуская мова</text>
+  <rect x="652" y="154" width="106" height="42" fill="#0b1c36"/>
+  <text x="705" y="180" text-anchor="middle" class="ui g-go">8  (8.00)</text>
+  <rect x="758" y="154" width="88" height="42" fill="#072614"/>
+  <text x="802" y="180" text-anchor="middle" class="ui g-hi">9.00</text>
+  <text x="880" y="180" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="180" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="154" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="180" text-anchor="middle" class="ui g-hi">8.50</text>
+  <text x="1078" y="180" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 3: Информатика -->
+  <rect x="19" y="196" width="1082" height="42" fill="#000000"/>
+  <text x="36" y="222" class="ui subj">Информатика</text>
+  <rect x="652" y="196" width="106" height="42" fill="#072614"/>
+  <text x="705" y="222" text-anchor="middle" class="ui g-hi">10  (10.00)</text>
+  <rect x="758" y="196" width="88" height="42" fill="#072614"/>
+  <text x="802" y="222" text-anchor="middle" class="ui g-hi">10.00</text>
+  <text x="880" y="222" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="222" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="196" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="222" text-anchor="middle" class="ui g-hi">10.00</text>
+  <text x="1078" y="222" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 4: История Беларуси -->
+  <rect x="19" y="238" width="1082" height="42" fill="#070709"/>
+  <text x="36" y="264" class="ui subj">История Беларуси</text>
+  <rect x="652" y="238" width="106" height="42" fill="#072614"/>
+  <text x="705" y="264" text-anchor="middle" class="ui g-hi">9  (9.00)</text>
+  <rect x="758" y="238" width="88" height="42" fill="#0b1c36"/>
+  <text x="802" y="264" text-anchor="middle" class="ui g-go">8.00</text>
+  <text x="880" y="264" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="264" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="238" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="264" text-anchor="middle" class="ui g-hi">8.50</text>
+  <text x="1078" y="264" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 5: Математика -->
+  <rect x="19" y="280" width="1082" height="42" fill="#000000"/>
+  <text x="36" y="306" class="ui subj">Математика</text>
+  <rect x="652" y="280" width="106" height="42" fill="#072614"/>
+  <text x="705" y="306" text-anchor="middle" class="ui g-hi">9  (8.50)</text>
+  <rect x="758" y="280" width="88" height="42" fill="#072614"/>
+  <text x="802" y="306" text-anchor="middle" class="ui g-hi">8.50</text>
+  <text x="880" y="306" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="306" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="280" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="306" text-anchor="middle" class="ui g-hi">8.50</text>
+  <text x="1078" y="306" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 6: Русский язык -->
+  <rect x="19" y="322" width="1082" height="42" fill="#070709"/>
+  <text x="36" y="348" class="ui subj">Русский язык</text>
+  <rect x="652" y="322" width="106" height="42" fill="#0b1c36"/>
+  <text x="705" y="348" text-anchor="middle" class="ui g-go">8  (7.67)</text>
+  <rect x="758" y="322" width="88" height="42" fill="#0b1c36"/>
+  <text x="802" y="348" text-anchor="middle" class="ui g-go">8.00</text>
+  <text x="880" y="348" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="348" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="322" width="80" height="42" fill="#0b1c36"/>
+  <text x="1014" y="348" text-anchor="middle" class="ui g-go">7.75</text>
+  <text x="1078" y="348" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 7: Физика (selected) -->
+  <rect x="19" y="364" width="1082" height="42" fill="#141419"/>
+  <text x="36" y="390" class="ui subj">Физика</text>
+  <rect x="652" y="364" width="106" height="42" fill="#072614"/>
+  <text x="705" y="390" text-anchor="middle" class="ui g-hi">10  (9.67)</text>
+  <rect x="758" y="364" width="88" height="42" fill="#072614"/>
+  <text x="802" y="390" text-anchor="middle" class="ui g-hi">9.50</text>
+  <text x="880" y="390" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="390" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="364" width="80" height="42" fill="#072614"/>
+  <text x="1014" y="390" text-anchor="middle" class="ui g-hi">9.60</text>
+  <text x="1078" y="390" text-anchor="middle" class="ui g-mu">·</text>
+
+  <!-- Row 8: Химия -->
+  <rect x="19" y="406" width="1082" height="42" fill="#070709"/>
+  <text x="36" y="432" class="ui subj">Химия</text>
+  <rect x="652" y="406" width="106" height="42" fill="#0b1c36"/>
+  <text x="705" y="432" text-anchor="middle" class="ui g-go">7  (7.00)</text>
+  <rect x="758" y="406" width="88" height="42" fill="#0b1c36"/>
+  <text x="802" y="432" text-anchor="middle" class="ui g-go">8.00</text>
+  <text x="880" y="432" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="432" text-anchor="middle" class="ui g-mu">·</text>
+  <rect x="974" y="406" width="80" height="42" fill="#0b1c36"/>
+  <text x="1014" y="432" text-anchor="middle" class="ui g-go">7.50</text>
+  <text x="1078" y="432" text-anchor="middle" class="ui g-lo">1</text>
+
+  <!-- Footer total row -->
+  <rect x="19" y="448" width="1082" height="42" fill="#0e0e11"/>
+  <text x="36" y="474" class="ui sub" font-weight="700">Итого</text>
+  <text x="705" y="474" text-anchor="middle" class="ui tot">8.75  (8.57)</text>
+  <text x="802" y="474" text-anchor="middle" class="ui tot">8.90</text>
+  <text x="880" y="474" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="942" y="474" text-anchor="middle" class="ui g-mu">·</text>
+  <text x="1014" y="474" text-anchor="middle" class="ui tot">8.71</text>
+  <text x="1078" y="474" text-anchor="middle" class="ui tot">1</text>
+
+  <!-- Bottom detail sheet -->
+  <rect x="18" y="531" width="1084" height="170" rx="14" fill="#0a0a0c" stroke="#202026"/>
+  <text x="36" y="562" class="ui title">Физика  ·  Ковалёва Е. В.</text>
+  <rect x="1058" y="542" width="28" height="28" rx="8" fill="none" stroke="#202026"/>
+  <text x="1072" y="561" text-anchor="middle" class="ui sub">✕</text>
+
+  <!-- 4 quarter cards -->
+  <rect x="34" y="582" width="254" height="104" rx="10" fill="#121215" stroke="#202026"/>
+  <text x="48" y="604" class="ui card-t">I четверть</text>
+  <text x="274" y="604" text-anchor="end" class="ui card-m">Итог 10 · 9.67</text>
+  <rect x="48" y="616" width="62" height="22" rx="6" fill="#072614"/>
+  <text x="55" y="631" class="ui chip-v">10 <tspan class="chip-d">14.09</tspan></text>
+  <rect x="116" y="616" width="76" height="22" rx="6" fill="#072614"/>
+  <text x="123" y="631" class="ui chip-v">9/10 <tspan class="chip-d">13.10</tspan></text>
+
+  <rect x="300" y="582" width="254" height="104" rx="10" fill="#121215" stroke="#202026"/>
+  <text x="314" y="604" class="ui card-t">II четверть</text>
+  <text x="540" y="604" text-anchor="end" class="ui card-m">9.50</text>
+  <rect x="314" y="616" width="58" height="22" rx="6" fill="#072614"/>
+  <text x="321" y="631" class="ui chip-v">10 <tspan class="chip-d">16.11</tspan></text>
+  <rect x="378" y="616" width="52" height="22" rx="6" fill="#072614"/>
+  <text x="385" y="631" class="ui chip-v">9 <tspan class="chip-d">10.12</tspan></text>
+
+  <rect x="566" y="582" width="254" height="104" rx="10" fill="#121215" stroke="#202026"/>
+  <text x="580" y="604" class="ui card-t">III четверть</text>
+  <text x="580" y="628" class="ui card-m">Нет оценок</text>
+
+  <rect x="832" y="582" width="254" height="104" rx="10" fill="#121215" stroke="#202026"/>
+  <text x="846" y="604" class="ui card-t">IV четверть</text>
+  <text x="846" y="628" class="ui card-m">Нет оценок</text>
+</svg>
