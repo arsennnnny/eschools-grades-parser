@@ -5,6 +5,10 @@ __pycache__/
 venv/
 build/
 dist/
+dist-release/
+assets/icon.ico
+assets/icon.png
+assets/icon.icns
 *.egg-info/
 output/
 output_demo/

@@ -27,20 +27,29 @@ def get_session_path() -> Path:
 
 
 def get_package_root() -> Path:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        return Path(meipass) / "eschools_parser"
     return Path(__file__).resolve().parent
 
 
 def get_project_root() -> Path:
-    return get_package_root().parent
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 def get_icon_path() -> Path | None:
-    """Находит иконку приложения при запуске из исходников или установленного пакета."""
-    candidates = [
+    """Находит иконку приложения при запуске из исходников, пакета или PyInstaller-сборки."""
+    candidates: list[Path] = [
         get_package_root() / "assets" / "icon.svg",
         get_project_root() / "assets" / "icon.svg",
         get_project_root() / "icon.svg",
     ]
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.insert(0, Path(meipass) / "eschools_parser" / "assets" / "icon.svg")
+        candidates.insert(1, Path(meipass) / "assets" / "icon.svg")
     for path in candidates:
         if path.exists():
             return path
@@ -49,8 +58,8 @@ def get_icon_path() -> Path | None:
 
 def get_default_export_dir() -> Path:
     """Возвращает удобную папку по умолчанию для сохранения таблиц."""
-    proj_out = get_project_root() / "output"
-    if (get_project_root() / "run.py").exists():
+    if not getattr(sys, "frozen", False) and (get_project_root() / "run.py").exists():
+        proj_out = get_project_root() / "output"
         proj_out.mkdir(parents=True, exist_ok=True)
         return proj_out
     downloads = Path.home() / "Downloads"

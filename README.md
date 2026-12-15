@@ -4,6 +4,7 @@
   <p><strong>Минималистичный кроссплатформенный парсер и таблица оценок для <a href="https://diary.e-schools.by/#/diary">diary.e-schools.by</a>.</strong></p>
 
   <p>
+    <a href="https://github.com/arsennnnny/eschools-grades-parser/releases/latest"><img src="https://img.shields.io/github/v/release/arsennnnny/eschools-grades-parser?style=flat-square&color=4ade80&labelColor=0a0a0c&label=Release" alt="Latest Release"/></a>
     <img src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-0a0a0c?style=flat-square&logoColor=fafafa" alt="Windows | macOS | Linux"/>
     <img src="https://img.shields.io/badge/Python-3.10%2B-0a0a0c?style=flat-square&logo=python&logoColor=7dd3fc" alt="Python 3.10+"/>
     <img src="https://img.shields.io/badge/UI-PyQt6%20Obsidian-0a0a0c?style=flat-square&logo=qt&logoColor=4ade80" alt="PyQt6"/>
@@ -23,6 +24,33 @@
 <p align="center">
   <img src="assets/preview-menu.svg" alt="Выдвижное бургер-меню" width="96%"/>
 </p>
+</details>
+
+---
+
+## Скачать — установка в 1 клик
+
+> Скачай один скрипт под свою ОС — он **сам** загрузит готовую сборку (Python не нужен), создаст ярлык **«Дневник Оценки»** на рабочем столе и откроет приложение. Для редких архитектур автоматически развернёт `.venv` из исходников.
+
+| ОС | Скачать автоустановщик | Как запустить |
+| :--- | :--- | :--- |
+| **Windows 10 / 11** | [**`install-windows.bat`**](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/install-windows.bat) | Дважды кликни по файлу *(если SmartScreen спросит — «Подробнее» → «Выполнить в любом случае»)* |
+| **macOS (M1–M4 / Intel)** | [**`install-macos.command`**](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/install-macos.command) | Правой кнопкой → **Открыть** *(или `chmod +x install-macos.command && ./install-macos.command`)* |
+| **Linux** | [**`install-linux.sh`**](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/install-linux.sh) | `chmod +x install-linux.sh && ./install-linux.sh` |
+
+<details>
+<summary><strong>Готовые автономные архивы (без установщика и без Python) — все релизы</strong></summary>
+<br/>
+
+| Платформа | Архив | Что внутри |
+| :--- | :--- | :--- |
+| **Windows (x64)** | [`eschools-grades-windows-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-windows-x64.zip) | Готовый `eschools-grades.exe` + `create-desktop-shortcut.bat` |
+| **macOS (Apple Silicon M1–M4)** | [`eschools-grades-macos-arm64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-arm64.zip) | Готовое приложение `eschools-grades.app` |
+| **macOS (Intel x64)** | [`eschools-grades-macos-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-x64.zip) | Готовое приложение `eschools-grades.app` |
+| **Linux (x86_64)** | [`eschools-grades-linux-x86_64.tar.gz`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-linux-x86_64.tar.gz) | Бинарник `eschools-grades` + `icon.svg` + `install-desktop.sh` |
+| **Любая ОС / ARM / BSD** | [`eschools-grades-portable-all-os.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-portable-all-os.zip) | Переносимая версия на Python 3.10+ |
+
+Страница релизов: **[GitHub Releases →](https://github.com/arsennnnny/eschools-grades-parser/releases/latest)**
 </details>
 
 ---
@@ -48,7 +76,7 @@
 
 ---
 
-## Быстрый старт
+## Быстрый старт (из исходников)
 
 ### 1. Клонировать и установить зависимости
 
@@ -145,9 +173,12 @@ eschools-grades-parser/
 │   ├── web.py         # Локальный веб-интерфейс (stdlib http.server)
 │   ├── cli.py         # CLI и выбор режима запуска
 │   └── paths.py       # Кроссплатформенные пути (Windows / macOS / Linux)
-├── assets/            # Иконки (SVG / PNG / ICO) и скриншоты интерфейса
-├── tests/             # Unit- и интеграционные тесты
-├── install_shortcut.py# Универсальный установщик ярлыка на рабочий стол
+├── assets/               # Иконка (SVG) и превью интерфейса
+├── installers/           # Автоустановщики в 1 клик (Windows .bat / macOS .command / Linux .sh)
+├── scripts/              # Сборка кроссплатформенных релизных пакетов (PyInstaller + Portable)
+├── .github/workflows/    # Автосборка и публикация GitHub Releases для всех ОС
+├── tests/                # Unit- и интеграционные тесты
+├── install_shortcut.py   # Универсальный установщик ярлыка на рабочий стол
 ├── launch.bat / .sh / .command
 └── pyproject.toml
 ```

@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import os
 import shutil
 import subprocess
 import sys
@@ -22,6 +21,19 @@ def _desktop_dir() -> Path:
                 return Path(out)
         except Exception:
             pass
+    if sys.platform == "win32":
+        try:
+            res = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", "[Environment]::GetFolderPath('Desktop')"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            out = res.stdout.strip()
+            if out:
+                return Path(out)
+        except Exception:
+            pass
     for candidate in (Path.home() / "Desktop", Path.home() / "Рабочий стол"):
         if candidate.exists():
             return candidate
@@ -35,7 +47,7 @@ def _install_linux() -> None:
     launch.chmod(0o755)
     icon = PROJECT_DIR / "assets" / "icon.svg"
     if not icon.exists():
-        icon = PROJECT_DIR / "icon.svg"
+        icon = PROJECT_DIR / "eschools_parser" / "assets" / "icon.svg"
 
     entry = (
         "[Desktop Entry]\n"
@@ -74,8 +86,18 @@ def _install_linux() -> None:
 def _install_windows() -> None:
     desktop = _desktop_dir()
     desktop.mkdir(parents=True, exist_ok=True)
-    pythonw = Path(sys.executable).with_name("pythonw.exe")
-    target = str(pythonw if pythonw.exists() else Path(sys.executable))
+    venv_pythonw = PROJECT_DIR / ".venv" / "Scripts" / "pythonw.exe"
+    venv_python = PROJECT_DIR / ".venv" / "Scripts" / "python.exe"
+    sys_pythonw = Path(sys.executable).with_name("pythonw.exe")
+    if venv_pythonw.exists():
+        target = str(venv_pythonw)
+    elif venv_python.exists():
+        target = str(venv_python)
+    elif sys_pythonw.exists():
+        target = str(sys_pythonw)
+    else:
+        target = str(Path(sys.executable))
+
     run_py = str(PROJECT_DIR / "run.py")
     lnk_path = desktop / f"{APP_NAME}.lnk"
     ico = PROJECT_DIR / "assets" / "icon.ico"
@@ -102,7 +124,8 @@ def _install_macos() -> None:
     desktop = _desktop_dir()
     desktop.mkdir(parents=True, exist_ok=True)
     cmd = desktop / f"{APP_NAME}.command"
-    py = sys.executable or "python3"
+    venv_py = PROJECT_DIR / ".venv" / "bin" / "python3"
+    py = str(venv_py if venv_py.exists() else (sys.executable or "python3"))
     cmd.write_text(
         f"#!/usr/bin/env bash\ncd \"{PROJECT_DIR}\"\nexec \"{py}\" \"{PROJECT_DIR / 'run.py'}\" --gui\n",
         encoding="utf-8",
