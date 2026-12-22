@@ -41,6 +41,7 @@ from eschools_parser.exporters import (
     export_xlsx,
 )
 from eschools_parser.models import build_diary_report, parse_lesson_mark
+from eschools_parser.verdict import VERDICT_TIERS, classify_average, summarize_subject_verdicts
 from eschools_parser.web import _AppState, _make_handler
 
 
@@ -380,6 +381,28 @@ class TestExportersAndWeb(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+
+class TestDuolingoVerdict(unittest.TestCase):
+    def test_verdict_tiers_and_boundaries(self) -> None:
+        self.assertEqual([t.title for t in VERDICT_TIERS], ["Ты красава", "Нормулб", "Иди доучивайся", "Ты лох"])
+        self.assertIsNone(classify_average(None))
+        self.assertEqual(classify_average(9.5).title, "Ты красава")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(8.5).title, "Ты красава")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(8.49).title, "Нормулб")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(6.5).title, "Нормулб")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(6.49).title, "Иди доучивайся")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(4.5).title, "Иди доучивайся")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(4.49).title, "Ты лох")  # type: ignore[union-attr]
+        self.assertEqual(classify_average(0.0).title, "Ты лох")  # type: ignore[union-attr]
+
+    def test_summarize_subject_verdicts(self) -> None:
+        report = build_demo_report()
+        buckets = summarize_subject_verdicts(report)
+        self.assertEqual(set(buckets.keys()), {"high", "good", "mid", "low"})
+        total_graded = sum(len(v) for v in buckets.values())
+        expected = sum(1 for s in report.subjects if s.year_current_average is not None)
+        self.assertEqual(total_graded, expected)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eschools-grades-parser"
-version = "2.0.0"
+version = "2.1.0"
 description = "Cross-platform minimalist obsidian-dark grades parser and table viewer for diary.e-schools.by (Windows, macOS, Linux)"
 readme = "README.md"
 license = {text = "MIT"}

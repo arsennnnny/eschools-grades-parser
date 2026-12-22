@@ -45,7 +45,7 @@
 | Платформа | Архив | Что внутри |
 | :--- | :--- | :--- |
 | **Windows (x64)** | [`eschools-grades-windows-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-windows-x64.zip) | Готовый `eschools-grades.exe` + `create-desktop-shortcut.bat` |
-| **macOS (Apple Silicon M1–M4)** | [`eschools-grades-macos-arm64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-arm64.zip) | Готовое приложение `eschools-grades.app` |
+| **macOS (Apple Silicon M1–M4)** | [`eschools-grades-macos-arm64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-arm64.zip) | Готовый приложение `eschools-grades.app` |
 | **macOS (Intel x64)** | [`eschools-grades-macos-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-x64.zip) | Готовое приложение `eschools-grades.app` |
 | **Linux (x86_64)** | [`eschools-grades-linux-x86_64.tar.gz`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-linux-x86_64.tar.gz) | Бинарник `eschools-grades` + `icon.svg` + `install-desktop.sh` |
 | **Любая ОС / ARM / BSD** | [`eschools-grades-portable-all-os.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-portable-all-os.zip) | Переносимая версия на Python 3.10+ |
@@ -57,7 +57,11 @@
 
 ## Что умеет
 
-- **Obsidian Minimalist UI** — строгая чёрная тема (`#000000` / `#0a0a0c`) без визуального мусора: на экране только таблица оценок и компактная шапка. Все разделы, сортировка, экспорт, переключение детей и тема спрятаны в выдвижном **бургер-меню (`☰` / `Ctrl+M`)**.
+- **Obsidian Minimalist UI** — строгая чёрная тема (`#000000` / `#0a0a0c`, также доступна светлая) без визуального мусора: на экране только таблица оценок и компактная шапка. Все разделы, сортировка, экспорт, переключение детей, фонарик и тема спрятаны в выдвижном **бургер-меню (`☰` / `Ctrl+M`)** с плавной анимацией выезда, затемнения и морфингом иконки `☰ ↔ ✕`.
+- **Интерактивные вкладки в бургер-меню (в едином Obsidian-стиле)**:
+  - **Вердикт (Duolingo-стиль)** — анимированная сова-маскот, шкала успеваемости и 4 уровня реакции по среднему баллу: *«Ты красава»*, *«Нормулб»*, *«Иди доучивайся»*, *«Ты лох»* (по всему году, четвертям, отдельным предметам + предпросмотр всех реакций).
+  - **Фонарик (`Ctrl+L`)** — быстрый тумблер прямо в бургер-меню и отдельная вкладка управления: режим луча за курсором поверх всего окна и режим экранного фонаря с настройкой радиуса, яркости и оттенка.
+  - **Железная дорога** — анимированная 60 FPS сцена с локомотивом, дымом, гудком, интерактивным семафором, фарой, регулировкой скорости/реверса и вагонами, окрашенными по среднему баллу четвертей.
 - **Работает на любой ОС** — Windows 10/11, macOS и Linux (Wayland / X11). В комплекте лаунчеры (`launch.bat`, `launch.command`, `launch.sh`) и универсальный установщик ярлыка на рабочий стол (`install_shortcut.py`).
 - **Вход ученика и родителя** — чистая HTTP-авторизация без тяжёлого браузера:
   - ученик через OAuth `oauth.rios.unibel.by`;
