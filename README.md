@@ -45,7 +45,7 @@
 | Платформа | Архив | Что внутри |
 | :--- | :--- | :--- |
 | **Windows (x64)** | [`eschools-grades-windows-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-windows-x64.zip) | Готовый `eschools-grades.exe` + `create-desktop-shortcut.bat` |
-| **macOS (Apple Silicon M1–M4)** | [`eschools-grades-macos-arm64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-arm64.zip) | Готовый приложение `eschools-grades.app` |
+| **macOS (Apple Silicon M1–M4)** | [`eschools-grades-macos-arm64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-arm64.zip) | Готовое приложение `eschools-grades.app` |
 | **macOS (Intel x64)** | [`eschools-grades-macos-x64.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-macos-x64.zip) | Готовое приложение `eschools-grades.app` |
 | **Linux (x86_64)** | [`eschools-grades-linux-x86_64.tar.gz`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-linux-x86_64.tar.gz) | Бинарник `eschools-grades` + `icon.svg` + `install-desktop.sh` |
 | **Любая ОС / ARM / BSD** | [`eschools-grades-portable-all-os.zip`](https://github.com/arsennnnny/eschools-grades-parser/releases/latest/download/eschools-grades-portable-all-os.zip) | Переносимая версия на Python 3.10+ |
