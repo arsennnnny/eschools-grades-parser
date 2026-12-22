@@ -9,7 +9,7 @@ import webbrowser
 from pathlib import Path
 from typing import Any
 
-from PyQt6.QtCore import Qt, QThread, pyqtSignal
+from PyQt6.QtCore import QEasingCurve, Qt, QThread, QVariantAnimation, pyqtSignal
 from PyQt6.QtGui import QColor, QFont, QIcon, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
@@ -56,6 +56,14 @@ from .models import (
     parse_single_numeric,
 )
 from .paths import get_default_export_dir, get_icon_path, get_session_path
+from .widgets import (
+    AnimatedBackdropWidget,
+    AnimatedBurgerButton,
+    DuolingoVerdictPage,
+    FlashlightOverlay,
+    FlashlightPage,
+    RailwayPage,
+)
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
@@ -126,6 +134,9 @@ NAV_TITLES = [
     "Сводка по четвертям",
     "Текущие оценки",
     "Журнал по датам",
+    "Вердикт",
+    "Фонарик",
+    "Железная дорога",
 ]
 
 
@@ -312,10 +323,44 @@ def _build_qss(p: dict[str, str]) -> str:
         font-weight: 700;
         color: {p['text']};
     }}
+    QPushButton#menuToggleOn {{
+        background-color: {p['high_bg']};
+        border: 1px solid {p['border_strong']};
+        border-radius: 9px;
+        padding: 9px 12px;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 700;
+        color: {p['high_fg']};
+    }}
+    QPushButton#menuToggleOn:hover {{
+        background-color: {p['surface3']};
+        color: {p['high_fg']};
+    }}
+    QSlider::groove:horizontal {{
+        height: 4px;
+        background: {p['surface3']};
+        border-radius: 2px;
+    }}
+    QSlider::sub-page:horizontal {{
+        background: {p['primary_bg']};
+        border-radius: 2px;
+    }}
+    QSlider::handle:horizontal {{
+        background: {p['primary_bg']};
+        border: 2px solid {p['surface']};
+        width: 14px;
+        height: 14px;
+        margin: -6px 0;
+        border-radius: 8px;
+    }}
+    QSlider::handle:horizontal:hover {{
+        background: {p['primary_hover']};
+    }}
     QPushButton#chipBtn {{
         background-color: transparent;
         border: 1px solid {p['border']};
-        border-radius: 999px;
+        border-radius: 12px;
         padding: 5px 13px;
         font-size: 12px;
         font-weight: 600;
@@ -328,7 +373,7 @@ def _build_qss(p: dict[str, str]) -> str:
     QPushButton#chipBtnActive {{
         background-color: {p['primary_bg']};
         border: 1px solid {p['primary_bg']};
-        border-radius: 999px;
+        border-radius: 12px;
         padding: 5px 13px;
         font-size: 12px;
         font-weight: 700;
@@ -488,16 +533,6 @@ class FetchWorker(QThread):
             self.failed.emit(f"Непредвиденная ошибка: {exc}")
 
 
-class BackdropWidget(QWidget):
-    """Затемнённый фон за выдвижным бургер-меню; клик по нему закрывает меню."""
-
-    clicked = pyqtSignal()
-
-    def mousePressEvent(self, event: Any) -> None:  # noqa: N802
-        self.clicked.emit()
-        super().mousePressEvent(event)
-
-
 class DiaryMainWindow(QMainWindow):
     def __init__(self, *, start_demo: bool = False) -> None:
         super().__init__()
@@ -510,6 +545,7 @@ class DiaryMainWindow(QMainWindow):
         self.active_nav_index: int = 0
         self.active_log_quarter: str = "ALL"
         self.drawer_open: bool = False
+        self._drawer_progress: float = 0.0
         self._suppress_child_signal = False
 
         self.setWindowTitle("e-schools.by — Оценки")
@@ -534,10 +570,17 @@ class DiaryMainWindow(QMainWindow):
         self.stack.addWidget(self.login_page)
         self.stack.addWidget(self.dashboard_page)
 
+        self.flashlight_overlay = FlashlightOverlay(self.root)
         self._build_drawer_overlay()
+
+        self.drawer_anim = QVariantAnimation(self)
+        self.drawer_anim.setDuration(260)
+        self.drawer_anim.valueChanged.connect(self._on_drawer_anim_value)
+        self.drawer_anim.finished.connect(self._on_drawer_anim_finished)
 
         QShortcut(QKeySequence("Escape"), self).activated.connect(self._on_escape)
         QShortcut(QKeySequence("Ctrl+M"), self).activated.connect(self._toggle_drawer_if_logged_in)
+        QShortcut(QKeySequence("Ctrl+L"), self).activated.connect(self._toggle_flashlight)
 
         self.apply_theme("dark")
         self._refresh_saved_session_button()
@@ -650,10 +693,8 @@ class DiaryMainWindow(QMainWindow):
         tb.setContentsMargins(14, 0, 14, 0)
         tb.setSpacing(10)
 
-        self.burger_btn = QPushButton("☰", objectName="iconBtn")
-        self.burger_btn.setFixedSize(36, 34)
+        self.burger_btn = AnimatedBurgerButton()
         self.burger_btn.setToolTip("Меню (Ctrl+M)")
-        self.burger_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.burger_btn.clicked.connect(self.toggle_drawer)
         tb.addWidget(self.burger_btn)
 
@@ -790,12 +831,23 @@ class DiaryMainWindow(QMainWindow):
         pl_lay.addWidget(self.log_table, 1)
         self.view_stack.addWidget(page_log)
 
+        p = THEMES[self.theme_name]
+        self.verdict_page = DuolingoVerdictPage(p)
+        self.view_stack.addWidget(self.verdict_page)
+
+        self.flashlight_page = FlashlightPage(p)
+        self.flashlight_page.state_changed.connect(self._on_flashlight_state_changed)
+        self.view_stack.addWidget(self.flashlight_page)
+
+        self.railway_page = RailwayPage(p)
+        self.view_stack.addWidget(self.railway_page)
+
         c_lay.addWidget(self.view_stack, 1)
         lay.addWidget(content_wrap, 1)
         return page
 
     def _build_drawer_overlay(self) -> None:
-        self.backdrop = BackdropWidget(self.root)
+        self.backdrop = AnimatedBackdropWidget(self.root)
         self.backdrop.clicked.connect(self.close_drawer)
         self.backdrop.hide()
 
@@ -867,6 +919,23 @@ class DiaryMainWindow(QMainWindow):
         body.addWidget(QFrame(objectName="hLine"))
         body.addSpacing(6)
 
+        body.addWidget(QLabel("ИНТЕРАКТИВ", objectName="sectionLbl"))
+        extra_nav_specs = [
+            ("◈   Вердикт (Duolingo)", 3),
+            ("☀   Фонарик", 4),
+            ("═   Железная дорога", 5),
+        ]
+        for text, idx in extra_nav_specs:
+            btn = QPushButton(text, objectName="menuItem")
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.clicked.connect(lambda _c=False, i=idx: self._select_nav(i))
+            body.addWidget(btn)
+            self.nav_buttons.append(btn)
+
+        body.addSpacing(8)
+        body.addWidget(QFrame(objectName="hLine"))
+        body.addSpacing(6)
+
         body.addWidget(QLabel("СОРТИРОВКА", objectName="sectionLbl"))
         self.sort_combo = QComboBox()
         self.sort_combo.addItem("По алфавиту (А → Я)", "name")
@@ -896,6 +965,12 @@ class DiaryMainWindow(QMainWindow):
 
         outer.addWidget(QFrame(objectName="hLine"))
 
+        self.drawer_flashlight_btn = QPushButton("☀   Фонарик: ВЫКЛ", objectName="menuItem")
+        self.drawer_flashlight_btn.setToolTip("Включить или выключить фонарик (Ctrl+L)")
+        self.drawer_flashlight_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.drawer_flashlight_btn.clicked.connect(self._toggle_flashlight)
+        outer.addWidget(self.drawer_flashlight_btn)
+
         self.drawer_refresh_btn = QPushButton("↻   Обновить оценки", objectName="menuItem")
         self.drawer_refresh_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.drawer_refresh_btn.clicked.connect(lambda: (self.close_drawer(), self._on_refresh_clicked()))
@@ -917,21 +992,79 @@ class DiaryMainWindow(QMainWindow):
 
     def _sync_drawer_geometry(self) -> None:
         w, h = self.root.width(), self.root.height()
+        dw = self.drawer.width()
+        self.flashlight_overlay.setGeometry(0, 0, w, h)
         self.backdrop.setGeometry(0, 0, w, h)
-        self.drawer.setGeometry(0, 0, self.drawer.width(), h)
+        x = int(round(-dw * (1.0 - self._drawer_progress)))
+        self.drawer.setGeometry(x, 0, dw, h)
+
+    def _on_drawer_anim_value(self, value: Any) -> None:
+        self._drawer_progress = float(value)
+        self._sync_drawer_geometry()
+        self.backdrop.set_progress(self._drawer_progress)
+        self.burger_btn.set_progress(self._drawer_progress)
+
+    def _on_drawer_anim_finished(self) -> None:
+        if not self.drawer_open and self._drawer_progress <= 0.001:
+            self.drawer.hide()
+            self.backdrop.hide()
 
     def open_drawer(self) -> None:
+        self.drawer_open = True
         self._sync_drawer_geometry()
         self.backdrop.show()
         self.backdrop.raise_()
         self.drawer.show()
         self.drawer.raise_()
-        self.drawer_open = True
+        self.drawer_anim.stop()
+        self.drawer_anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+        self.drawer_anim.setDuration(max(90, int(260 * (1.0 - self._drawer_progress))))
+        self.drawer_anim.setStartValue(self._drawer_progress)
+        self.drawer_anim.setEndValue(1.0)
+        self.drawer_anim.start()
 
     def close_drawer(self) -> None:
-        self.drawer.hide()
-        self.backdrop.hide()
         self.drawer_open = False
+        if self._drawer_progress <= 0.001 and not self.drawer.isVisible():
+            self.drawer.hide()
+            self.backdrop.hide()
+            return
+        self.drawer_anim.stop()
+        self.drawer_anim.setEasingCurve(QEasingCurve.Type.InOutCubic)
+        self.drawer_anim.setDuration(max(90, int(230 * self._drawer_progress)))
+        self.drawer_anim.setStartValue(self._drawer_progress)
+        self.drawer_anim.setEndValue(0.0)
+        self.drawer_anim.start()
+
+    def _toggle_flashlight(self) -> None:
+        self.flashlight_page.toggle()
+
+    def _on_flashlight_state_changed(
+        self,
+        enabled: bool,
+        mode: str,
+        radius: int,
+        intensity: float,
+        tint_hex: str,
+    ) -> None:
+        self._sync_drawer_geometry()
+        self.flashlight_overlay.configure(
+            enabled=enabled,
+            mode=mode,
+            radius=radius,
+            intensity=intensity,
+            tint_hex=tint_hex,
+        )
+        # Если бургер-меню открыто, держим его поверх светового слоя
+        if self.backdrop.isVisible():
+            self.backdrop.raise_()
+        if self.drawer.isVisible():
+            self.drawer.raise_()
+
+        self.drawer_flashlight_btn.setText("☀   Фонарик: ВКЛ" if enabled else "☀   Фонарик: ВЫКЛ")
+        self.drawer_flashlight_btn.setObjectName("menuToggleOn" if enabled else "menuItem")
+        self.drawer_flashlight_btn.style().unpolish(self.drawer_flashlight_btn)
+        self.drawer_flashlight_btn.style().polish(self.drawer_flashlight_btn)
 
     def toggle_drawer(self) -> None:
         if self.drawer_open:
@@ -953,6 +1086,7 @@ class DiaryMainWindow(QMainWindow):
         self.active_nav_index = index
         self.view_stack.setCurrentIndex(index)
         self.nav_title_lbl.setText(NAV_TITLES[index])
+        self.search_input.setVisible(index in (0, 1, 2))
         for i, btn in enumerate(self.nav_buttons):
             btn.setObjectName("menuItemActive" if i == index else "menuItem")
             btn.style().unpolish(btn)
@@ -970,9 +1104,14 @@ class DiaryMainWindow(QMainWindow):
     def apply_theme(self, theme_name: str) -> None:
         self.theme_name = theme_name
         p = THEMES[theme_name]
+        is_dark = theme_name == "dark"
         self.setStyleSheet(_build_qss(p))
-        self.backdrop.setStyleSheet(f"background-color: {p['backdrop']};")
-        self.drawer_theme_btn.setText("◐   Светлая тема" if theme_name == "dark" else "◐   Чёрная тема")
+        self.backdrop.set_base_color(QColor(0, 0, 0, 175) if is_dark else QColor(9, 9, 11, 110))
+        self.burger_btn.set_bar_color(p["text"])
+        self.drawer_theme_btn.setText("◐   Светлая тема" if is_dark else "◐   Чёрная тема")
+        self.verdict_page.set_theme(p)
+        self.flashlight_page.set_theme(p)
+        self.railway_page.set_theme(p, is_dark=is_dark)
         if self.report is not None:
             self._render_all()
 
@@ -1061,6 +1200,8 @@ class DiaryMainWindow(QMainWindow):
         self.report = None
         self.selected_subject_name = ""
         self._hide_detail_sheet()
+        self.verdict_page.set_report(None)
+        self.railway_page.set_report(None)
         self.pass_input.clear()
         self.login_error.hide()
         self._refresh_saved_session_button()
@@ -1149,6 +1290,8 @@ class DiaryMainWindow(QMainWindow):
         avg_str = f"{avg:.2f}" if avg is not None else "—"
         self.drawer_stats_lbl.setText(f"Ср. {avg_str}  ·  {r.total_marks_count} отм.  ·  {r.total_absent_count} н")
 
+        self.verdict_page.set_report(r)
+        self.railway_page.set_report(r)
         self._render_views()
 
     def _get_filtered_subjects(self) -> list[SubjectSummary]:
